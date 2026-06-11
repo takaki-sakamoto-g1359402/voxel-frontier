@@ -14,6 +14,7 @@ const requiredFiles = [
   "CHANGELOG.md",
   "AGENTS.md",
   "docs/COMMUNITY_POST.md",
+  "public/screenshots/voxel-frontier-runtime.png",
   "public/screenshots/voxel-frontier-preview.svg",
   "src/game.ts",
   "src/world/world.ts",

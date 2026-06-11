@@ -2,6 +2,10 @@
 
 Voxel Frontier is an original browser-playable voxel sandbox MVP built with Vite, TypeScript, and Three.js. It focuses on a small, maintainable first playable: chunked terrain, first-person movement, block editing, a hotbar, and local save/load.
 
+![Voxel Frontier runtime screenshot](public/screenshots/voxel-frontier-runtime.png)
+
+Generated concept preview:
+
 ![Generated Voxel Frontier preview](public/screenshots/voxel-frontier-preview.svg)
 
 ## Live Build
@@ -57,7 +61,7 @@ npm test
 
 ## Screenshot Instructions
 
-The repository includes `public/screenshots/voxel-frontier-preview.svg` as a generated preview. To capture a fresh runtime screenshot, run `npm run dev`, open the Vite URL, enter the world, and capture the browser window after chunks finish loading.
+The repository includes `public/screenshots/voxel-frontier-runtime.png` as a browser-captured runtime screenshot and `public/screenshots/voxel-frontier-preview.svg` as a generated preview. To capture a fresh runtime screenshot, run `npm run dev`, open the Vite URL, enter the world, and capture the browser window after chunks finish loading.
 
 ## Deployment
 

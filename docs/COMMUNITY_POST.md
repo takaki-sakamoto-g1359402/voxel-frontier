@@ -17,7 +17,11 @@ What is playable now:
 - localStorage persistence for world edits.
 - Static build suitable for GitHub Pages, Vercel, Netlify, or Cloudflare Pages.
 
-Preview image:
+Runtime screenshot:
+
+![Runtime screenshot](../public/screenshots/voxel-frontier-runtime.png)
+
+Generated preview image:
 
 ![Generated preview](../public/screenshots/voxel-frontier-preview.svg)
 
@@ -53,7 +57,11 @@ Legal note: Voxel Frontier is an original voxel sandbox prototype. It is not aff
 - localStorageによるワールド編集の保存/読み込み。
 - GitHub Pages、Vercel、Netlify、Cloudflare Pagesなどへ静的デプロイ可能。
 
-プレビュー画像:
+実行スクリーンショット:
+
+![Runtime screenshot](../public/screenshots/voxel-frontier-runtime.png)
+
+生成プレビュー画像:
 
 ![Generated preview](../public/screenshots/voxel-frontier-preview.svg)
 
