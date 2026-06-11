@@ -10,8 +10,8 @@ Generated concept preview:
 
 ## Live Build
 
-- Playable URL: Pending deployment.
-- Repository URL: Pending publication.
+- Playable URL: https://takaki-sakamoto-g1359402.github.io/voxel-frontier/
+- Repository URL: https://github.com/takaki-sakamoto-g1359402/voxel-frontier
 
 ## Features
 

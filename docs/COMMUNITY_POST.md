@@ -25,9 +25,9 @@ Generated preview image:
 
 ![Generated preview](../public/screenshots/voxel-frontier-preview.svg)
 
-Playable URL: Pending deployment.
+Playable URL: https://takaki-sakamoto-g1359402.github.io/voxel-frontier/
 
-Repository: Pending publication.
+Repository: https://github.com/takaki-sakamoto-g1359402/voxel-frontier
 
 Next improvements I am considering:
 
@@ -65,9 +65,9 @@ Legal note: Voxel Frontier is an original voxel sandbox prototype. It is not aff
 
 ![Generated preview](../public/screenshots/voxel-frontier-preview.svg)
 
-プレイURL: デプロイ後に追記予定。
+プレイURL: https://takaki-sakamoto-g1359402.github.io/voxel-frontier/
 
-リポジトリ: 公開後に追記予定。
+リポジトリ: https://github.com/takaki-sakamoto-g1359402/voxel-frontier
 
 次に改善したいこと:
 
