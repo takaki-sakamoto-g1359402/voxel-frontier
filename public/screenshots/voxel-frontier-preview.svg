@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">Generated Voxel Frontier preview</title>
+  <desc id="desc">A generated preview image showing an original voxel landscape, crosshair, hotbar, and debug HUD.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fc6df"/>
+      <stop offset="0.62" stop-color="#c6e1dd"/>
+      <stop offset="1" stop-color="#ebd6a3"/>
+    </linearGradient>
+    <linearGradient id="faceTop" x1="0" x2="1">
+      <stop offset="0" stop-color="#6fb06b"/>
+      <stop offset="1" stop-color="#4c914f"/>
+    </linearGradient>
+    <linearGradient id="faceSide" x1="0" x2="1">
+      <stop offset="0" stop-color="#7b563a"/>
+      <stop offset="1" stop-color="#5b3c2d"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#17202a" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <circle cx="1040" cy="126" r="54" fill="#ffe7a3" opacity="0.92"/>
+  <path d="M0 510 C190 430 270 490 410 420 C540 360 690 472 820 395 C980 304 1090 390 1280 304 L1280 720 L0 720 Z" fill="#5e8678" opacity="0.42"/>
+  <path d="M0 562 C210 496 352 534 520 470 C710 398 890 512 1056 442 C1150 400 1218 392 1280 382 L1280 720 L0 720 Z" fill="#496a62" opacity="0.52"/>
+  <g filter="url(#shadow)">
+    <g transform="translate(458 262)">
+      <polygon points="0,160 260,40 520,160 260,290" fill="url(#faceTop)"/>
+      <polygon points="0,160 260,290 260,420 0,286" fill="url(#faceSide)"/>
+      <polygon points="520,160 260,290 260,420 520,286" fill="#6f4b35"/>
+      <g stroke="#233321" stroke-opacity="0.28" stroke-width="4">
+        <path d="M64 130 L320 260"/>
+        <path d="M128 100 L388 230"/>
+        <path d="M196 70 L454 200"/>
+        <path d="M78 198 L334 78"/>
+        <path d="M156 236 L416 116"/>
+        <path d="M238 276 L494 154"/>
+      </g>
+      <g>
+        <polygon points="84,142 132,120 180,142 132,166" fill="#d49a37"/>
+        <polygon points="84,142 132,166 132,214 84,190" fill="#9b6c26"/>
+        <polygon points="180,142 132,166 132,214 180,190" fill="#bd7f2d"/>
+      </g>
+      <g transform="translate(292 -28)">
+        <polygon points="0,116 54,92 108,116 54,142" fill="#9bd7dd"/>
+        <polygon points="0,116 54,142 54,212 0,184" fill="#6da8b1"/>
+        <polygon points="108,116 54,142 54,212 108,184" fill="#79bac2"/>
+        <polygon points="0,46 54,22 108,46 54,72" fill="#8b5b49"/>
+        <polygon points="0,46 54,72 54,142 0,116" fill="#644032"/>
+        <polygon points="108,46 54,72 54,142 108,116" fill="#76503f"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(24 22)">
+    <rect width="306" height="78" rx="8" fill="#071018" opacity="0.62"/>
+    <text x="16" y="31" fill="#f7fbff" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700">Voxel Frontier</text>
+    <text x="16" y="58" fill="#b8d5e8" font-family="Inter,Arial,sans-serif" font-size="16">FPS 60  ·  Chunks 49  ·  Pos 8.5, 24.1, 8.5</text>
+  </g>
+  <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.95">
+    <path d="M640 345 L640 375"/>
+    <path d="M625 360 L655 360"/>
+  </g>
+  <g transform="translate(330 620)">
+    <rect width="620" height="72" rx="8" fill="#071018" opacity="0.68"/>
+    <g transform="translate(16 10)">
+      <rect width="52" height="52" rx="5" fill="#5aa35e"/>
+      <rect x="70" width="52" height="52" rx="5" fill="#7a5638"/>
+      <rect x="140" width="52" height="52" rx="5" fill="#657385"/>
+      <rect x="210" width="52" height="52" rx="5" fill="#d59b3a" stroke="#ffeba8" stroke-width="4"/>
+      <rect x="280" width="52" height="52" rx="5" fill="#8b5b49"/>
+      <rect x="350" width="52" height="52" rx="5" fill="#9bd7dd"/>
+      <text x="438" y="32" fill="#d7e7f2" font-family="Inter,Arial,sans-serif" font-size="16">1-6 select · Left remove · Right place</text>
+    </g>
+  </g>
+</svg>
