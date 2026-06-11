@@ -9,6 +9,9 @@ import { TerrainGenerator } from "./generator";
 import { buildChunkGeometry } from "./mesher";
 import { WorldSave } from "./save";
 
+const COLLISION_EPSILON = 0.0001;
+const RAY_EPSILON = 0.000001;
+
 export class VoxelWorld {
   readonly save = new WorldSave();
   private readonly generator = new TerrainGenerator();
@@ -130,11 +133,11 @@ export class VoxelWorld {
 
   aabbCollides(aabb: PlayerAabb): boolean {
     const minX = Math.floor(aabb.minX);
-    const maxX = Math.floor(aabb.maxX);
+    const maxX = Math.floor(aabb.maxX - COLLISION_EPSILON);
     const minY = Math.floor(aabb.minY);
-    const maxY = Math.floor(aabb.maxY);
+    const maxY = Math.floor(aabb.maxY - COLLISION_EPSILON);
     const minZ = Math.floor(aabb.minZ);
-    const maxZ = Math.floor(aabb.maxZ);
+    const maxZ = Math.floor(aabb.maxZ - COLLISION_EPSILON);
 
     for (let x = minX; x <= maxX; x += 1) {
       for (let y = minY; y <= maxY; y += 1) {
@@ -168,9 +171,9 @@ export class VoxelWorld {
     const invX = stepX !== 0 ? Math.abs(1 / dir.x) : Number.POSITIVE_INFINITY;
     const invY = stepY !== 0 ? Math.abs(1 / dir.y) : Number.POSITIVE_INFINITY;
     const invZ = stepZ !== 0 ? Math.abs(1 / dir.z) : Number.POSITIVE_INFINITY;
-    let tMaxX = stepX > 0 ? (x + 1 - origin.x) * invX : (origin.x - x) * invX;
-    let tMaxY = stepY > 0 ? (y + 1 - origin.y) * invY : (origin.y - y) * invY;
-    let tMaxZ = stepZ > 0 ? (z + 1 - origin.z) * invZ : (origin.z - z) * invZ;
+    let tMaxX = stepX === 0 ? Number.POSITIVE_INFINITY : (stepX > 0 ? x + 1 - origin.x : origin.x - x) * invX;
+    let tMaxY = stepY === 0 ? Number.POSITIVE_INFINITY : (stepY > 0 ? y + 1 - origin.y : origin.y - y) * invY;
+    let tMaxZ = stepZ === 0 ? Number.POSITIVE_INFINITY : (stepZ > 0 ? z + 1 - origin.z : origin.z - z) * invZ;
     let distance = 0;
     const normal: Vec3i = { x: 0, y: 0, z: 0 };
 
@@ -186,23 +189,23 @@ export class VoxelWorld {
         };
       }
 
-      if (tMaxX < tMaxY && tMaxX < tMaxZ) {
+      if (tMaxX <= tMaxY + RAY_EPSILON && tMaxX <= tMaxZ + RAY_EPSILON) {
         x += stepX;
-        distance = tMaxX;
+        distance = Math.max(0, tMaxX);
         tMaxX += invX;
         normal.x = -stepX;
         normal.y = 0;
         normal.z = 0;
-      } else if (tMaxY < tMaxZ) {
+      } else if (tMaxY <= tMaxZ + RAY_EPSILON) {
         y += stepY;
-        distance = tMaxY;
+        distance = Math.max(0, tMaxY);
         tMaxY += invY;
         normal.x = 0;
         normal.y = -stepY;
         normal.z = 0;
       } else {
         z += stepZ;
-        distance = tMaxZ;
+        distance = Math.max(0, tMaxZ);
         tMaxZ += invZ;
         normal.x = 0;
         normal.y = 0;

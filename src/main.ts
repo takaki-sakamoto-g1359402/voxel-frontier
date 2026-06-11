@@ -27,6 +27,14 @@ function showFatalError(error: unknown): void {
   console.error(error);
 }
 
+window.addEventListener("error", (event) => {
+  showFatalError(event.error ?? event.message);
+});
+
+window.addEventListener("unhandledrejection", (event) => {
+  showFatalError(event.reason);
+});
+
 try {
   const game = new VoxelFrontierGame(requireCanvas());
   game.start();

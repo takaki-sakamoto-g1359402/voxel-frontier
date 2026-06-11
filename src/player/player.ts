@@ -23,8 +23,16 @@ export class PlayerController {
     this.yaw -= look.x * LOOK_SENSITIVITY;
     this.pitch = clamp(this.pitch - look.y * LOOK_SENSITIVITY, -1.48, 1.48);
 
-    const forward = new THREE.Vector3(Math.sin(this.yaw), 0, Math.cos(this.yaw)).normalize();
-    const right = new THREE.Vector3(forward.z, 0, -forward.x);
+    const forward = this.getViewDirection();
+    forward.y = 0;
+
+    if (forward.lengthSq() < 0.0001) {
+      forward.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw));
+    }
+
+    forward.normalize();
+
+    const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
     const move = new THREE.Vector3();
 
     if (input.isPressed("KeyW")) {

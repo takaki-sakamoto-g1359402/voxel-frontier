@@ -1,8 +1,10 @@
+import { BLOCKS } from "../blocks";
 import { SAVE_CONFIG } from "../config";
 import { blockKey } from "../math";
 import type { BlockId, Vec3i } from "../types";
 
 type SerializedEdit = [number, number, number, BlockId];
+type SerializedPayload = { version: 1; edits: SerializedEdit[] };
 
 export class WorldSave {
   readonly edits = new Map<string, BlockId>();
@@ -17,10 +19,16 @@ export class WorldSave {
         return "New world";
       }
 
-      const entries = JSON.parse(raw) as SerializedEdit[];
+      const payload = JSON.parse(raw) as SerializedEdit[] | SerializedPayload;
+      const entries = Array.isArray(payload) ? payload : payload.version === 1 ? payload.edits : [];
       this.edits.clear();
 
-      for (const [x, y, z, id] of entries) {
+      for (const entry of entries) {
+        if (!isSerializedEdit(entry)) {
+          continue;
+        }
+
+        const [x, y, z, id] = entry;
         this.edits.set(blockKey(x, y, z), id);
       }
 
@@ -58,7 +66,7 @@ export class WorldSave {
         entries.push([x, y, z, blockId]);
       }
 
-      localStorage.setItem(SAVE_CONFIG.storageKey, JSON.stringify(entries));
+      localStorage.setItem(SAVE_CONFIG.storageKey, JSON.stringify({ version: 1, edits: entries } satisfies SerializedPayload));
       this.lastError = null;
       return `Saved ${entries.length} edits`;
     } catch (error) {
@@ -81,4 +89,19 @@ export class WorldSave {
       this.flush();
     }, SAVE_CONFIG.throttleMs);
   }
+}
+
+function isSerializedEdit(value: unknown): value is SerializedEdit {
+  if (!Array.isArray(value) || value.length !== 4) {
+    return false;
+  }
+
+  const [x, y, z, id] = value;
+  return (
+    Number.isInteger(x) &&
+    Number.isInteger(y) &&
+    Number.isInteger(z) &&
+    Number.isInteger(id) &&
+    BLOCKS[id as BlockId] !== undefined
+  );
 }

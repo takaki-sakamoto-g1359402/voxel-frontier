@@ -24,6 +24,7 @@ export class VoxelFrontierGame {
   private fpsTimer = performance.now();
   private helpPinned = false;
   private lastHit: VoxelHit | null = null;
+  private running = true;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({
@@ -59,15 +60,31 @@ export class VoxelFrontierGame {
   }
 
   private frame(now: number): void {
+    if (!this.running) {
+      return;
+    }
+
     const dt = clamp((now - this.lastFrameTime) / 1000, 0, 0.05);
     this.lastFrameTime = now;
 
-    this.player.update(dt, this.input, this.world);
-    this.world.updateStreaming(this.player.position);
-    this.player.applyToCamera(this.camera);
-    this.updateSelection();
-    this.renderer.render(this.scene, this.camera);
-    this.updateHud(now);
+    try {
+      if (this.isGameplayActive()) {
+        this.player.update(dt, this.input, this.world);
+      } else {
+        this.input.consumeLookDelta();
+      }
+
+      this.world.updateStreaming(this.player.position);
+      this.player.applyToCamera(this.camera);
+      this.updateSelection();
+      this.renderer.render(this.scene, this.camera);
+      this.updateHud(now);
+    } catch (error) {
+      this.running = false;
+      this.hud.showFatalError(error);
+      console.error(error);
+      return;
+    }
 
     requestAnimationFrame((nextNow) => this.frame(nextNow));
   }
@@ -223,6 +240,10 @@ export class VoxelFrontierGame {
     const box = new THREE.LineSegments(geometry, material);
     box.visible = false;
     return box;
+  }
+
+  private isGameplayActive(): boolean {
+    return this.input.pointerLocked && !this.helpPinned;
   }
 }
 
