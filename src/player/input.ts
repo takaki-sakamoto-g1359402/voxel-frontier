@@ -38,7 +38,13 @@ export class InputController {
   }
 
   requestPointerLock(): void {
-    this.canvas.requestPointerLock();
+    const request = this.canvas.requestPointerLock();
+
+    if (request && typeof request.catch === "function") {
+      request.catch((error: unknown) => {
+        console.warn("Pointer lock request failed:", error);
+      });
+    }
   }
 
   consumeLookDelta(): { x: number; y: number } {
