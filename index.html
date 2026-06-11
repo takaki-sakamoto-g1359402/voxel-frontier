@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Voxel Frontier is an original browser-playable voxel sandbox prototype."
+    />
+    <title>Voxel Frontier</title>
+  </head>
+  <body>
+    <main id="app" aria-label="Voxel Frontier game">
+      <canvas id="game-canvas" aria-label="Voxel Frontier 3D viewport"></canvas>
+
+      <div id="crosshair" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </div>
+
+      <section id="hud" aria-label="Game HUD">
+        <div id="status-strip">
+          <strong>Voxel Frontier</strong>
+          <span id="save-status">Loading world...</span>
+        </div>
+
+        <div id="debug-panel" aria-live="polite">
+          <span id="fps-readout">FPS --</span>
+          <span id="chunk-readout">Chunks --</span>
+          <span id="position-readout">Pos --</span>
+          <span id="target-readout">Target --</span>
+        </div>
+
+        <div id="hotbar" aria-label="Block hotbar"></div>
+      </section>
+
+      <section id="pause-overlay" class="overlay is-visible" aria-label="Pause and controls overlay">
+        <div class="overlay-panel">
+          <p class="eyebrow">Original voxel sandbox MVP</p>
+          <h1>Voxel Frontier</h1>
+          <p>
+            Explore a procedural frontier, carve terrain, and place your own blocks.
+            Click the game to capture the mouse.
+          </p>
+          <dl>
+            <div><dt>Move</dt><dd>WASD</dd></div>
+            <div><dt>Look</dt><dd>Mouse</dd></div>
+            <div><dt>Jump</dt><dd>Space</dd></div>
+            <div><dt>Remove</dt><dd>Left click</dd></div>
+            <div><dt>Place</dt><dd>Right click</dd></div>
+            <div><dt>Select</dt><dd>1-6 or wheel</dd></div>
+            <div><dt>Pause</dt><dd>Escape</dd></div>
+            <div><dt>Help</dt><dd>H</dd></div>
+          </dl>
+          <button id="play-button" type="button">Play</button>
+        </div>
+      </section>
+
+      <section id="error-panel" class="overlay" aria-live="assertive" aria-label="Fatal error">
+        <div class="overlay-panel">
+          <p class="eyebrow">Startup error</p>
+          <h1>Could not start Voxel Frontier</h1>
+          <pre id="error-message"></pre>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
