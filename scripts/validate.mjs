@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import process from "node:process";
@@ -6,6 +6,7 @@ import process from "node:process";
 const root = process.cwd();
 
 const requiredFiles = [
+  ".github/workflows/deploy-pages.yml",
   "index.html",
   "package.json",
   "README.md",
@@ -39,19 +40,34 @@ if (!packageJson.dependencies?.three) {
   throw new Error("Three.js dependency is required.");
 }
 
-const sourceText = [
-  "src/game.ts",
-  "src/world/world.ts",
-  "src/world/generator.ts",
-  "src/render/textures.ts"
-]
-  .map((file) => readFileSync(path.join(root, file), "utf8"))
-  .join("\n");
+const protectedNames = /\b(minecraft|mojang|microsoft)\b/i;
+const disclaimerAllowlist = [
+  /not affiliated|endorsed by|sponsored by|connected to/i,
+  /legal note/i,
+  /提携|後援|承認|関係がありません|法的メモ/
+];
+const scanTargets = [
+  "index.html",
+  "src",
+  "public",
+  "README.md",
+  "docs/COMMUNITY_POST.md"
+];
 
-for (const forbidden of ["Minecraft", "Mojang", "Microsoft"]) {
-  if (sourceText.includes(forbidden)) {
-    throw new Error(`Protected name appears in runtime source: ${forbidden}`);
-  }
+for (const file of collectTextFiles(scanTargets)) {
+  const lines = readFileSync(path.join(root, file), "utf8").split(/\r?\n/);
+
+  lines.forEach((line, index) => {
+    if (!protectedNames.test(line)) {
+      return;
+    }
+
+    if (disclaimerAllowlist.some((allowed) => allowed.test(line))) {
+      return;
+    }
+
+    throw new Error(`Protected name appears outside an allowed disclaimer: ${file}:${index + 1}`);
+  });
 }
 
 const build = spawnSync("npm", ["run", "build"], {
@@ -71,3 +87,35 @@ for (const output of ["dist/index.html"]) {
 }
 
 console.log("Validation passed: key files exist, runtime source avoids protected names, and build succeeds.");
+
+function collectTextFiles(targets) {
+  const files = [];
+
+  for (const target of targets) {
+    const absolute = path.join(root, target);
+
+    if (!existsSync(absolute)) {
+      continue;
+    }
+
+    const stats = statSync(absolute);
+
+    if (stats.isDirectory()) {
+      for (const child of readdirSync(absolute)) {
+        const childTarget = path.join(target, child);
+        const childAbsolute = path.join(root, childTarget);
+        const childStats = statSync(childAbsolute);
+
+        if (childStats.isDirectory()) {
+          files.push(...collectTextFiles([childTarget]));
+        } else if (/\.(html|css|js|mjs|ts|tsx|json|md|svg)$/i.test(childTarget)) {
+          files.push(childTarget);
+        }
+      }
+    } else {
+      files.push(target);
+    }
+  }
+
+  return files;
+}

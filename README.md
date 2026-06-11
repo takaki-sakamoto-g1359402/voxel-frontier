@@ -63,6 +63,8 @@ The repository includes `public/screenshots/voxel-frontier-preview.svg` as a gen
 
 The app is static after `npm run build`, and `dist/` can be deployed to GitHub Pages, Vercel, Netlify, or Cloudflare Pages. The Vite base path is `./` so the build can run from a project subpath such as GitHub Pages.
 
+This repo includes `.github/workflows/deploy-pages.yml` for GitHub Pages. After the public repository exists, enable Pages with GitHub Actions as the source, then push `main`.
+
 ## Legal Note
 
 Voxel Frontier is an original voxel sandbox prototype. It is not affiliated with, endorsed by, sponsored by, or connected to Minecraft, Mojang, or Microsoft. This project does not use protected names, logos, copied textures, sounds, UI, characters, or copyrighted assets from those entities.

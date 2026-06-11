@@ -22,5 +22,6 @@ Review guidance:
 Release checks:
 - Confirm `npm test` passes.
 - Confirm `dist/` is produced by `npm run build`.
+- Confirm `.github/workflows/deploy-pages.yml` is present before GitHub Pages deployment.
 - Verify localStorage save/load manually after changing block editing.
 - Update README and docs/COMMUNITY_POST.md when the live URL changes.
